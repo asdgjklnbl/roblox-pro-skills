@@ -1,0 +1,27 @@
+{
+  "name": "slash_2",
+  "kind": "m1",
+  "prop": {
+    "length": 3.6
+  },
+  "priority": "Action",
+  "note": "returning cut, left to right",
+  "lag": {
+    "head": 1,
+    "armL": 2
+  },
+  "events": [
+    {
+      "f": 16,
+      "name": "Hit"
+    }
+  ],
+  "strike": "prop",
+  "keys": [
+    {"f": 0, "label": "ready", "body": {"right": 0, "up": -0.3, "fwd": 0, "lean": 9, "turn": -30, "tilt": 0}, "head": {"lean": 4, "turn": 0, "tilt": 0}, "armR": {"swing": 48, "raise": 14, "twist": 0, "elbow": 40}, "armL": {"swing": 38, "raise": 22, "twist": 20, "elbow": 70}, "legR": {"foot": [0.8, 0, -0.8], "yaw": 40}, "legL": {"foot": [-0.6, 0, 0.85], "yaw": 4}, "prop": {"extend": 10}},
+    {"f": 10, "label": "windup", "body": {"right": -0.2, "up": -0.5, "fwd": -0.1, "lean": 12, "turn": 66, "tilt": -10, "ease": "out"}, "armR": {"swing": 56, "raise": -46, "twist": 0, "elbow": 60, "ease": "out"}, "armL": {"swing": 20, "raise": 40, "twist": 0, "elbow": 60, "ease": "out"}, "prop": {"extend": 30, "ease": "out"}},
+    {"f": 16, "label": "contact", "body": {"right": 0.1, "up": -0.36, "fwd": 0.5, "lean": 10, "turn": -34, "tilt": 1.77, "ease": "snap"}, "head": {"lean": 4, "turn": 0, "tilt": 0, "ease": "snap"}, "armR": {"swing": 84, "raise": 26.6, "twist": 0, "elbow": 8, "ease": "snap"}, "armL": {"swing": -30, "raise": 44, "twist": 0, "elbow": 35, "ease": "snap"}, "prop": {"extend": 60, "ease": "snap"}},
+    {"f": 21, "label": "follow", "body": {"right": 0.1, "up": -0.36, "fwd": 0.5, "lean": 8.6, "turn": -84.01, "tilt": 12, "ease": "out"}, "armR": {"swing": 96, "raise": 78, "twist": 0, "elbow": 16, "ease": "out"}, "prop": {"extend": 70, "ease": "out"}},
+    {"f": 42, "label": "ready", "body": {"right": 0, "up": -0.3, "fwd": 0, "lean": 9, "turn": -30, "tilt": 0, "ease": "inout"}, "head": {"lean": 4, "turn": 0, "tilt": 0, "ease": "inout"}, "armR": {"swing": 48, "raise": 14, "twist": 0, "elbow": 40, "ease": "inout"}, "armL": {"swing": 38, "raise": 22, "twist": 20, "elbow": 70, "ease": "inout"}, "legR": {"foot": [0.8, 0, -0.8], "yaw": 40, "ease": "inout"}, "legL": {"foot": [-0.6, 0, 0.85], "yaw": 4, "ease": "inout"}, "prop": {"extend": 10, "ease": "inout"}}
+  ]
+}

@@ -1,0 +1,302 @@
+{
+ "name": "roar",
+ "kind": "emote",
+ "priority": "Action2",
+ "note": "draws breath, then opens the whole body and shakes",
+ "lag": {
+  "head": 2,
+  "armR": 2,
+  "armL": 3
+ },
+ "events": [
+  {
+   "f": 32,
+   "name": "Roar"
+  }
+ ],
+ "keys": [
+  {
+   "f": 0,
+   "label": "stand",
+   "ease": "inout",
+   "pose": "stand",
+   "body": {
+    "right": 0,
+    "up": -0.1,
+    "fwd": 0,
+    "lean": 4,
+    "turn": 0,
+    "tilt": 0
+   },
+   "head": {
+    "lean": 0,
+    "turn": 0,
+    "tilt": 0
+   },
+   "armR": {
+    "swing": 6,
+    "raise": 12,
+    "twist": 0,
+    "elbow": 18
+   },
+   "armL": {
+    "swing": 6,
+    "raise": 12,
+    "twist": 0,
+    "elbow": 18
+   }
+  },
+  {
+   "f": 18,
+   "label": "breath",
+   "ease": "inout",
+   "body": {
+    "up": -0.5,
+    "lean": 34
+   },
+   "head": {
+    "lean": 24
+   },
+   "armR": {
+    "swing": 52,
+    "raise": 10,
+    "twist": 0,
+    "elbow": 92
+   },
+   "armL": {
+    "swing": 52,
+    "raise": 10,
+    "twist": 0,
+    "elbow": 92
+   },
+   "legR": {
+    "foot": [
+     0.85,
+     0,
+     -0.4
+    ],
+    "yaw": 22
+   },
+   "legL": {
+    "foot": [
+     -0.85,
+     0,
+     0.35
+    ],
+    "yaw": -8
+   }
+  },
+  {
+   "f": 32,
+   "label": "open",
+   "ease": "snap",
+   "body": {
+    "up": -0.22,
+    "fwd": 0.15,
+    "lean": -12
+   },
+   "head": {
+    "lean": -26
+   },
+   "armR": {
+    "swing": -28,
+    "raise": 56,
+    "twist": 0,
+    "elbow": 52
+   },
+   "armL": {
+    "swing": -28,
+    "raise": 56,
+    "twist": 0,
+    "elbow": 52
+   }
+  },
+  {
+   "f": 36,
+   "label": "shake0",
+   "ease": "linear",
+   "body": {
+    "up": -0.24,
+    "lean": -13,
+    "turn": -4
+   },
+   "head": {
+    "lean": -28,
+    "turn": -8
+   },
+   "armR": {
+    "swing": -30,
+    "raise": 58,
+    "twist": 0,
+    "elbow": 50
+   },
+   "armL": {
+    "swing": -25,
+    "raise": 58,
+    "twist": 0,
+    "elbow": 50
+   }
+  },
+  {
+   "f": 42,
+   "label": "shake1",
+   "ease": "linear",
+   "body": {
+    "up": -0.24,
+    "lean": -10,
+    "turn": 4
+   },
+   "head": {
+    "lean": -23,
+    "turn": 8
+   },
+   "armR": {
+    "swing": -25,
+    "raise": 58,
+    "twist": 0,
+    "elbow": 50
+   },
+   "armL": {
+    "swing": -30,
+    "raise": 58,
+    "twist": 0,
+    "elbow": 50
+   }
+  },
+  {
+   "f": 48,
+   "label": "shake2",
+   "ease": "linear",
+   "body": {
+    "up": -0.24,
+    "lean": -13,
+    "turn": -4
+   },
+   "head": {
+    "lean": -28,
+    "turn": -8
+   },
+   "armR": {
+    "swing": -30,
+    "raise": 58,
+    "twist": 0,
+    "elbow": 50
+   },
+   "armL": {
+    "swing": -25,
+    "raise": 58,
+    "twist": 0,
+    "elbow": 50
+   }
+  },
+  {
+   "f": 54,
+   "label": "shake3",
+   "ease": "linear",
+   "body": {
+    "up": -0.24,
+    "lean": -10,
+    "turn": 4
+   },
+   "head": {
+    "lean": -23,
+    "turn": 8
+   },
+   "armR": {
+    "swing": -25,
+    "raise": 58,
+    "twist": 0,
+    "elbow": 50
+   },
+   "armL": {
+    "swing": -30,
+    "raise": 58,
+    "twist": 0,
+    "elbow": 50
+   }
+  },
+  {
+   "f": 60,
+   "label": "shake4",
+   "ease": "linear",
+   "body": {
+    "up": -0.24,
+    "lean": -13,
+    "turn": -4
+   },
+   "head": {
+    "lean": -28,
+    "turn": -8
+   },
+   "armR": {
+    "swing": -30,
+    "raise": 58,
+    "twist": 0,
+    "elbow": 50
+   },
+   "armL": {
+    "swing": -25,
+    "raise": 58,
+    "twist": 0,
+    "elbow": 50
+   }
+  },
+  {
+   "f": 66,
+   "label": "shake5",
+   "ease": "linear",
+   "body": {
+    "up": -0.24,
+    "lean": -10,
+    "turn": 4
+   },
+   "head": {
+    "lean": -23,
+    "turn": 8
+   },
+   "armR": {
+    "swing": -25,
+    "raise": 58,
+    "twist": 0,
+    "elbow": 50
+   },
+   "armL": {
+    "swing": -30,
+    "raise": 58,
+    "twist": 0,
+    "elbow": 50
+   }
+  },
+  {
+   "f": 94,
+   "label": "stand",
+   "ease": "inout",
+   "pose": "stand",
+   "body": {
+    "right": 0,
+    "up": -0.1,
+    "fwd": 0,
+    "lean": 4,
+    "turn": 0,
+    "tilt": 0
+   },
+   "head": {
+    "lean": 0,
+    "turn": 0,
+    "tilt": 0
+   },
+   "armR": {
+    "swing": 6,
+    "raise": 12,
+    "twist": 0,
+    "elbow": 18
+   },
+   "armL": {
+    "swing": 6,
+    "raise": 12,
+    "twist": 0,
+    "elbow": 18
+   }
+  }
+ ]
+}

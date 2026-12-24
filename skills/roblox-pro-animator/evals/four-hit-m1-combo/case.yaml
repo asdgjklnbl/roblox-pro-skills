@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: four-hit-m1-combo
+expected_outcome: |
+  Four linked hits on R6 only, the last one an upward launcher that is clearly bigger, one marker on every contact frame, and a short snippet showing how to use the marker.

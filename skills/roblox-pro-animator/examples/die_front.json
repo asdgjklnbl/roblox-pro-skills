@@ -1,0 +1,195 @@
+{
+ "name": "die_front",
+ "kind": "other",
+ "priority": "Action4",
+ "travel": true,
+ "note": "struck, sinks to the knees, falls on the face and stays",
+ "lag": {
+  "head": 3,
+  "armR": 3,
+  "armL": 4
+ },
+ "keys": [
+  {
+   "f": 0,
+   "label": "stand",
+   "ease": "inout",
+   "pose": "stand",
+   "body": {
+    "right": 0,
+    "up": -0.1,
+    "fwd": 0,
+    "lean": 4,
+    "turn": 0,
+    "tilt": 0
+   },
+   "head": {
+    "lean": 0,
+    "turn": 0,
+    "tilt": 0
+   },
+   "armR": {
+    "swing": 6,
+    "raise": 12,
+    "twist": 0,
+    "elbow": 18
+   },
+   "armL": {
+    "swing": 6,
+    "raise": 12,
+    "twist": 0,
+    "elbow": 18
+   }
+  },
+  {
+   "f": 7,
+   "label": "struck",
+   "ease": "out",
+   "body": {
+    "up": -0.15,
+    "fwd": -0.2,
+    "lean": -14
+   },
+   "head": {
+    "lean": -18
+   },
+   "armR": {
+    "swing": -20,
+    "raise": 38,
+    "twist": 0,
+    "elbow": 40
+   },
+   "armL": {
+    "swing": -26,
+    "raise": 34,
+    "twist": 0,
+    "elbow": 46
+   }
+  },
+  {
+   "f": 26,
+   "label": "knees",
+   "ease": "in",
+   "body": {
+    "up": -1.32,
+    "fwd": 0.25,
+    "lean": 14
+   },
+   "head": {
+    "lean": 26
+   },
+   "armR": {
+    "swing": 12,
+    "raise": 12,
+    "twist": 0,
+    "elbow": 16
+   },
+   "armL": {
+    "swing": 14,
+    "raise": 14,
+    "twist": 0,
+    "elbow": 20
+   },
+   "legR": {
+    "swing": 8,
+    "raise": 6,
+    "twist": 0,
+    "knee": 104,
+    "ankle": -50
+   },
+   "legL": {
+    "swing": 14,
+    "raise": 6,
+    "twist": 0,
+    "knee": 108,
+    "ankle": -50
+   }
+  },
+  {
+   "f": 36,
+   "label": "sway",
+   "ease": "drift",
+   "body": {
+    "up": -1.32,
+    "fwd": 0.32,
+    "lean": 22,
+    "turn": 6
+   },
+   "head": {
+    "lean": 34
+   }
+  },
+  {
+   "f": 50,
+   "label": "ground",
+   "ease": "in",
+   "body": {
+    "up": -2.55,
+    "fwd": 1.5,
+    "lean": 88,
+    "turn": 0,
+    "tilt": 0
+   },
+   "hips": {
+    "lean": 0
+   },
+   "head": {
+    "lean": -10,
+    "turn": 40
+   },
+   "armR": {
+    "swing": 178,
+    "raise": 42,
+    "twist": 0,
+    "elbow": 30
+   },
+   "armL": {
+    "swing": 6,
+    "raise": 26,
+    "twist": 0,
+    "elbow": 14
+   },
+   "legR": {
+    "swing": -50,
+    "raise": 8,
+    "twist": 0,
+    "knee": 4,
+    "ankle": -70
+   },
+   "legL": {
+    "swing": -44,
+    "raise": 12,
+    "twist": 0,
+    "knee": 14,
+    "ankle": -70
+   }
+  },
+  {
+   "f": 55,
+   "label": "bounce",
+   "ease": "out",
+   "body": {
+    "up": -2.48,
+    "lean": 84
+   }
+  },
+  {
+   "f": 62,
+   "label": "still",
+   "ease": "inout",
+   "body": {
+    "up": -2.56,
+    "lean": 87
+   }
+  },
+  {
+   "f": 84,
+   "label": "end",
+   "ease": "linear",
+   "body": {
+    "up": -2.56,
+    "lean": 87
+   }
+  }
+ ]
+}

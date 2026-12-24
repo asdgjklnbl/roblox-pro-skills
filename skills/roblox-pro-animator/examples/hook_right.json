@@ -1,0 +1,16 @@
+{
+  "name": "hook_right",
+  "kind": "m1",
+  "priority": "Action",
+  "note": "right hook, third hit of a combo",
+  "strike": "handR",
+  "lag": {"head": 1, "armL": 2},
+  "events": [{"f": 15, "name": "Hit"}],
+  "keys": [
+    {"f": 0, "label": "guard", "pose": "guard"},
+    {"f": 10, "label": "windup", "ease": "out", "body": {"right": 0.2, "up": -0.5, "fwd": -0.25, "lean": 4, "turn": -72, "tilt": 12}, "armR": {"swing": 35, "raise": 72, "twist": 0, "elbow": 62}, "armL": {"hand": [-0.6, 0.8, 1.4]}},
+    {"f": 15, "label": "contact", "ease": "snap", "body": {"right": -0.15, "up": -0.38, "fwd": 0.5, "lean": 14, "turn": 52, "tilt": -12}, "head": {"lean": 6}, "armR": {"swing": 88, "raise": 26, "twist": 0, "elbow": 58}, "armL": {"hand": [-1.1, 0.3, 0.2]}, "legR": {"foot": [0.72, 0, -0.4], "yaw": 5, "pitch": 34, "slide": true}},
+    {"f": 20, "label": "follow", "ease": "out", "body": {"right": -0.25, "lean": 17, "turn": 84, "tilt": -14}, "armR": {"swing": 92, "raise": -14, "twist": 0, "elbow": 66}},
+    {"f": 40, "label": "guard", "ease": "inout", "pose": "guard"}
+  ]
+}

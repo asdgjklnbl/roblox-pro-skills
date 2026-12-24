@@ -1,0 +1,16 @@
+{
+  "name": "wave",
+  "kind": "emote",
+  "priority": "Action",
+  "note": "friendly wave, hips answer the arm",
+  "lag": {"head": 3, "armL": 4},
+  "keys": [
+    {"f": 0, "label": "stand", "pose": "stand"},
+    {"f": 12, "label": "raise", "ease": "inout", "body": {"right": 0.08, "lean": -2, "turn": 8, "tilt": -5}, "head": {"tilt": 8, "lean": 2}, "armR": {"swing": 150, "raise": 34, "twist": 0, "elbow": 50}, "armL": {"swing": -6, "raise": 14, "twist": 0, "elbow": 20}},
+    {"f": 20, "label": "out", "ease": "inout", "body": {"tilt": -3}, "armR": {"swing": 150, "raise": 62, "twist": 0, "elbow": 28}},
+    {"f": 28, "label": "in", "ease": "inout", "body": {"tilt": -6}, "armR": {"swing": 152, "raise": 22, "twist": 0, "elbow": 54}},
+    {"f": 36, "label": "out", "ease": "inout", "body": {"tilt": -3}, "armR": {"swing": 150, "raise": 60, "twist": 0, "elbow": 30}},
+    {"f": 44, "label": "in", "ease": "inout", "body": {"tilt": -5}, "armR": {"swing": 150, "raise": 28, "twist": 0, "elbow": 50}},
+    {"f": 62, "label": "stand", "ease": "inout", "pose": "stand"}
+  ]
+}

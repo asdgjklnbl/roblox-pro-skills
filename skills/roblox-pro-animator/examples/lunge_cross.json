@@ -1,0 +1,28 @@
+{
+  "name": "lunge_cross",
+  "kind": "heavy",
+  "priority": "Action2",
+  "note": "one big committed punch: long step, back leg, torso and arm in one line. The strongest R6 silhouette in the library",
+  "lag": {
+    "head": 2,
+    "armL": 2
+  },
+  "strike": "handR",
+  "events": [
+    {
+      "f": 26,
+      "name": "Hit"
+    }
+  ],
+  "speed": 1.0,
+  "keys": [
+    {"f": 0, "label": "guard", "body": {"right": 0, "up": -0.28, "fwd": 0.05, "lean": 10, "turn": -28, "tilt": 0}, "head": {"lean": 6, "turn": 0, "tilt": 0}, "armR": {"hand": [0.65, 0.65, 0.95]}, "armL": {"hand": [-0.55, 0.75, 1.35]}, "legR": {"foot": [0.75, 0, -0.75], "yaw": 38}, "legL": {"foot": [-0.55, 0, 0.8], "yaw": 4}},
+    {"f": 12, "label": "load", "body": {"right": 0.2, "up": -0.62, "fwd": -0.5, "lean": 6, "turn": -66, "tilt": 11, "ease": "out"}, "R6": {"body": {"right": 0.2, "up": -0.62, "fwd": -0.5, "lean": 6.0, "turn": -66, "tilt": 11.075752314814814, "ease": "out"}}, "head": {"lean": 2, "turn": 0, "tilt": -4, "ease": "out"}, "armR": {"hand": [1.45, 0.1, 0.35], "elbow_out": 0.4, "ease": "out"}, "armL": {"hand": [-0.7, 0.9, 1.4], "ease": "out"}, "legR": {"foot": [0.75, 0, -0.75], "yaw": 52, "ease": "out"}, "legL": {"foot": [-0.5, 0, 0.8], "yaw": 6, "ease": "out"}},
+    {"f": 19, "label": "hang", "body": {"right": 0.18, "up": -0.66, "fwd": -0.58, "lean": 4, "turn": -72, "tilt": 12, "ease": "drift"}, "R6": {"body": {"right": 0.18, "up": -0.66, "fwd": -0.58, "lean": 4.0, "turn": -72, "tilt": 12.31111111111111, "ease": "drift"}}, "armR": {"hand": [1.45, 0.05, 0.28], "elbow_out": 0.4, "ease": "drift"}, "armL": {"hand": [-0.68, 0.93, 1.43], "ease": "drift"}, "legL": {"foot": [-0.5, 0.3, 1.05], "yaw": 8, "slide": true, "ease": "drift"}},
+    {"f": 26, "label": "contact", "body": {"right": -0.15, "up": -0.5, "fwd": 0.85, "lean": 31, "turn": 60, "tilt": -5, "ease": "snap"}, "R6": {"body": {"right": -0.15, "up": -0.34, "fwd": 0.85, "lean": 41.85, "turn": 60, "tilt": -5.0, "ease": "snap"}, "legR": {"pitch": 0, "foot": [0.7, 0, -0.5], "yaw": 14, "ease": "snap"}}, "head": {"lean": 10, "turn": 0, "tilt": 4, "ease": "snap"}, "armR": {"aim": [0, 3.9, 8], "ease": "snap"}, "armL": {"hand": [-1.2, 0.45, 0.45], "ease": "snap"}, "legR": {"foot": [0.75, 0, -0.8], "yaw": 14, "pitch": 40, "slide": true, "ease": "snap"}, "legL": {"foot": [-0.45, 0, 1.7], "yaw": 2, "slide": true, "ease": "out"}},
+    {"f": 32, "label": "follow", "body": {"right": -0.2, "up": -0.6, "fwd": 1.0, "lean": 36, "turn": 74, "tilt": -8, "ease": "out"}, "R6": {"body": {"right": -0.2, "up": -0.42, "fwd": 1.0, "lean": 48.6, "turn": 74, "tilt": -8.0, "ease": "out"}, "legR": {"pitch": 0, "foot": [0.7, 0, -0.42], "yaw": 10, "ease": "out"}}, "armR": {"aim": [-0.9, 3.6, 8], "ease": "out"}, "armL": {"hand": [-1.4, 0.45, -0.2], "ease": "out"}, "legR": {"foot": [0.75, 0, -0.8], "yaw": 10, "pitch": 46, "slide": true, "ease": "out"}},
+    {"f": 42, "label": "hold", "body": {"right": -0.2, "up": -0.64, "fwd": 1.02, "lean": 38, "turn": 82.89, "tilt": -8, "ease": "drift"}, "R6": {"body": {"right": -0.2, "up": -0.46, "fwd": 1.02, "lean": 51.300000000000004, "turn": 82.89, "tilt": -8.0, "ease": "drift"}}, "armR": {"aim": [-1.1, 3.4, 8], "ease": "drift"}},
+    {"f": 54, "label": "push back", "body": {"right": 0, "up": -0.45, "fwd": 0.45, "lean": 20, "turn": 10, "tilt": 0, "ease": "inout"}, "R6": {"body": {"right": 0, "up": -0.45, "fwd": 0.45, "lean": 26.481481481481485, "turn": 10, "tilt": 0.0, "ease": "inout"}}, "armR": {"hand": [1.0, 0.2, 1.05], "ease": "inout"}, "armL": {"hand": [-0.9, 0.5, 0.9], "ease": "inout"}, "legR": {"foot": [0.75, 0, -0.85], "yaw": 26, "pitch": 12, "slide": true, "ease": "inout"}, "legL": {"foot": [-0.5, 0.3, 1.4], "yaw": 4, "slide": true, "ease": "inout"}},
+    {"f": 72, "label": "guard", "body": {"right": 0, "up": -0.28, "fwd": 0.05, "lean": 10, "turn": -28, "tilt": 0, "ease": "inout"}, "head": {"lean": 6, "turn": 0, "tilt": 0, "ease": "inout"}, "armR": {"hand": [0.65, 0.65, 0.95], "ease": "inout"}, "armL": {"hand": [-0.55, 0.75, 1.35], "ease": "inout"}, "legR": {"foot": [0.75, 0, -0.75], "yaw": 38, "ease": "inout"}, "legL": {"foot": [-0.55, 0, 0.8], "yaw": 4, "ease": "inout"}}
+  ]
+}

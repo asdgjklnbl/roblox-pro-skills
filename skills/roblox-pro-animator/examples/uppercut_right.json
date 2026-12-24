@@ -1,0 +1,25 @@
+{
+  "name": "uppercut_right",
+  "kind": "heavy",
+  "priority": "Action2",
+  "note": "launcher: deep dip, drives up through the legs",
+  "strike": "handR",
+  "lag": {
+    "head": 3,
+    "armL": 2
+  },
+  "events": [
+    {
+      "f": 22,
+      "name": "Hit"
+    }
+  ],
+  "keys": [
+    {"f": 0, "label": "guard", "pose": "guard"},
+    {"f": 11, "label": "dip", "ease": "out", "body": {"right": 0.25, "up": -0.95, "fwd": -0.1, "lean": 24, "turn": -58, "tilt": 16}, "armR": {"hand": [1.35, -0.95, 0.25]}, "armL": {"hand": [-0.6, 0.75, 1.3]}},
+    {"f": 17, "label": "hang", "ease": "drift", "body": {"up": -1.02, "lean": 26, "turn": -64}},
+    {"f": 22, "label": "contact", "ease": "snap", "body": {"right": -0.05, "up": -0.2, "fwd": 0.6, "lean": -10, "turn": 46, "tilt": -10}, "head": {"lean": -14}, "armR": {"aim": [0.1, 7.4, 2.6]}, "armL": {"hand": [-1.35, -0.35, 0.1]}, "legR": {"foot": [0.7, 0, -0.35], "yaw": 8, "pitch": 38, "slide": true, "ease": "inout"}, "legL": {"foot": [-0.55, 0, 0.8], "yaw": 4, "pitch": 10}},
+    {"f": 28, "label": "follow", "ease": "out", "body": {"up": 0.1, "lean": -16, "turn": 62}, "armR": {"aim": [-0.5, 8.2, 1.5]}},
+    {"f": 48, "label": "guard", "ease": "inout", "pose": "guard"}
+  ]
+}

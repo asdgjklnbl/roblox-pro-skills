@@ -1,0 +1,13 @@
+{
+  "name": "land",
+  "kind": "land",
+  "priority": "Action",
+  "note": "heavy landing, knees take the weight",
+  "lag": {"head": 2, "armR": 2, "armL": 3},
+  "keys": [
+    {"f": 0, "label": "touch", "body": {"up": -0.12, "lean": 12}, "head": {"lean": 16}, "armR": {"swing": 48, "raise": 70, "twist": 0, "elbow": 24}, "armL": {"swing": 30, "raise": 76, "twist": 0, "elbow": 30}, "legR": {"foot": [0.7, 0, -0.45], "yaw": 16}, "legL": {"foot": [-0.65, 0, 0.5], "yaw": 6}},
+    {"f": 5, "label": "absorb", "ease": "snap", "body": {"up": -1.0, "fwd": 0.05, "lean": 42, "turn": -8}, "head": {"lean": 6}, "armR": {"swing": 6, "raise": 38, "twist": 0, "elbow": 24}, "armL": {"swing": 56, "raise": 16, "twist": 0, "elbow": 34}},
+    {"f": 10, "label": "settle", "ease": "out", "body": {"up": -1.08, "lean": 46}},
+    {"f": 32, "label": "stand", "ease": "inout", "pose": "stand", "legR": {"foot": [0.7, 0, -0.45], "yaw": 16}, "legL": {"foot": [-0.65, 0, 0.5], "yaw": 6}}
+  ]
+}

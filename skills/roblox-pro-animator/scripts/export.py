@@ -1,0 +1,220 @@
+"""Baked motion -> Roblox: a Luau build script (for Studio MCP or the command bar) and an .rbxmx file (drag into Studio)."""
+import json, math, os
+import numpy as np
+from core import q_from_m, m_from_q, q_log, q_exp, q_mul, q_conj, tf, inv, FPS
+
+PRIORITY = {"Core": 1000, "Idle": 0, "Movement": 1, "Action": 2, "Action2": 3, "Action3": 4, "Action4": 5}
+
+
+def _lerp(A, B, x):
+    return q_mul(A[0], q_exp(q_log(q_mul(q_conj(A[0]), B[0]))*x)), A[1]+(B[1]-A[1])*x
+
+
+def reduce_joint(seq, rot_tol, pos_tol, forced):
+    """fewest linear keys that stay within tolerance (Douglas-Peucker on rotation and position)"""
+    Q, P = np.array([s[0] for s in seq]), np.array([s[1] for s in seq]); keep = {0, len(seq)-1} | forced; s = sorted(keep); stack = list(zip(s, s[1:]))
+    while stack:
+        a, b = stack.pop()
+        if b-a < 2: continue
+        x = (np.arange(a+1, b)-a)/(b-a); A, B = Q[a], Q[b] if Q[a] @ Q[b] >= 0 else -Q[b]; h = math.acos(min(1.0, float(A @ B))); x = x[:, None]
+        q = A+(B-A)*x if h < 1e-6 else (np.sin((1-x)*h)*A+np.sin(x*h)*B)/math.sin(h)
+        c = np.abs((q*Q[a+1:b]).sum(1))/np.linalg.norm(q, axis=1); e = np.maximum(np.degrees(2*np.arccos(np.minimum(1, c)))/rot_tol, np.linalg.norm(P[a]+(P[b]-P[a])*x-P[a+1:b], axis=1)/pos_tol); i = int(np.argmax(e))
+        if e[i] > 1: i += a+1; keep.add(i); stack += [(a, i), (i, b)]
+    return sorted(keep)
+
+
+def quant(q, p):
+    """milliradians and thousandths of a stud, exactly what gets written out"""
+    v = np.round(q_log(q)*1000).astype(int); w = np.round(p*1000).astype(int); return v, w
+
+
+def handle(clip):
+    """a weapon moves on its own joint: a Motor6D called Handle, Part0 = the hand, Part1 = the weapon part (blade along its -Z), C0 = the grip"""
+    if not clip.prop: return None
+    n = "Right" if clip.prop.get("hand", "R") == "R" else "Left"; return (n+" Arm", (0, -1.0, 0)) if clip.rig.kind == "R6" else (n+"Hand", (0, -0.12, 0))
+
+
+def weapon_info(clip):
+    """what the hand holds, for assets/Weapon.luau: which part, where the grip is, and boxes to draw a stand-in. None without a weapon"""
+    h = handle(clip)
+    if not h: return None
+    import render
+    return json.dumps(dict(hand=h[0], grip=[float(x) for x in h[1]], boxes=[dict(size=[round(float(x), 3) for x in s], at=[round(float(x), 3) for x in a], color=[int(x) for x in c]) for s, a, c in render.weapon(clip.prop)]), separators=(",", ":"))
+
+
+def attributes(**kw):
+    """string attributes in the format Roblox files use"""
+    import base64, struct
+    t = lambda s: struct.pack("<I", len(s.encode()))+s.encode(); kw = {k: v for k, v in kw.items() if v}
+    if not kw: return ""
+    raw = struct.pack("<I", len(kw))+b"".join(t(k)+b"\x02"+t(v) for k, v in kw.items()); return f'<BinaryString name="AttributesSerialize">{base64.b64encode(raw).decode()}</BinaryString>'
+
+
+def parents(clip):
+    h = handle(clip); return {**{p: clip.rig.joints[p]["parent"] for p in clip.rig.order}, **({"Handle": h[0]} if h else {})}
+
+
+def compress(clip, times, frames, tol=1.0):
+    rig = clip.rig; T = [rig.transforms(cf) for cf in frames]; skip = set(clip.spec.get("exclude", [])); out = {}
+    forced = {min(range(len(times)), key=lambda i: abs(times[i]-k["t"])) for k in clip.keys if k["sync"]}
+    core = {"Torso", "LowerTorso", "UpperTorso"}; legs = ("Leg", "Foot", "Hip")
+    for p in rig.order:
+        if p in skip: continue
+        seq = [(q_from_m(t[p][:3, :3]), t[p][:3, 3]) for t in T]
+        if rig.kind == "R15" and p != "LowerTorso": seq = [(q, np.zeros(3)) for q, _ in seq]
+        still = all(np.linalg.norm(q_log(s[0])) < 1e-3 and np.linalg.norm(s[1]) < 1e-3 for s in seq)
+        fine = 0.25 if p in core else 0.35 if any(k in p for k in legs) else 0.5
+        ks = [0] if still else reduce_joint(seq, fine*tol, 0.006*tol, forced); out[p] = [(i, *quant(*seq[i])) for i in ks]
+    h = handle(clip)
+    if h and "__prop" in frames[0]:
+        seq = [(q_from_m((inv(cf[h[0]]) @ cf["__prop"])[:3, :3]), np.zeros(3)) for cf in frames]; out["Handle"] = [(i, *quant(*seq[i])) for i in ([0] if all(np.linalg.norm(q_log(q_mul(q_conj(seq[0][0]), x[0]))) < 1e-3 for x in seq) else reduce_joint(seq, .5*tol, 1, forced))]
+    return out
+
+
+def playback(clip, data, times):
+    """what Roblox will show after quantising and linear interpolation"""
+    rig = clip.rig; dec = {p: [(i, q_exp(v/1000), w/1000) for i, v, w in ks] for p, ks in data.items()}; res = []
+    for i in range(len(times)):
+        T = {}
+        for p, ks in dec.items():
+            k = max(j for j in range(len(ks)) if ks[j][0] <= i)
+            q, w = ks[k][1:] if k == len(ks)-1 else _lerp(ks[k][1:], ks[k+1][1:], (i-ks[k][0])/(ks[k+1][0]-ks[k][0])); T[p] = tf(m_from_q(q), w)
+        res.append(rig.fk(T))
+    return res
+
+
+def fidelity(clip, frames, back):
+    return max((float(np.linalg.norm(a[p][:3, 3]-b[p][:3, 3])), p, i) for i, (a, b) in enumerate(zip(frames, back)) for p in a if p in b)
+
+
+LUA = '''-- %(name)s (%(rig)s) %(len).3fs, generated by roblox-pro-animator. Run in Studio (Edit mode).
+local META = {name="%(name)s", rig="%(rig)s", length=%(length).9g, steps=%(steps)d, loop=%(loop)s, priority="%(priority)s", sum=%(sum)d}
+local PARENT = {%(parents)s}
+local EVENTS = {%(events)s}
+-- part|frame:rx,ry,rz[,x,y,z];...   milliradians and 1/1000 studs
+local DATA = [[
+%(data)s
+]]
+local frames, sum = {}, 0
+local function frame(i)
+	if not frames[i] then
+		local k = Instance.new("Keyframe"); k.Time = i / META.steps * META.length; frames[i] = {key = k, poses = {}}
+	end
+	return frames[i]
+end
+local function pose(f, part)
+	local p = f.poses[part]
+	if p then return p end
+	p = Instance.new("Pose"); p.Name = part; p.Weight = 0; f.poses[part] = p
+	local up = PARENT[part]
+	if up then pose(f, up):AddSubPose(p) else f.key:AddPose(p) end
+	return p
+end
+for line in DATA:gmatch("[^\\n]+") do
+	local part, list = line:match("^(.-)|(.+)$")
+	for i, vals in list:gmatch("(%%d+):([%%-%%d,]+)") do
+		local v = {}
+		for n in vals:gmatch("%%-?%%d+") do table.insert(v, tonumber(n)); sum += math.abs(tonumber(n)) end
+		local r = Vector3.new(v[1], v[2], v[3]) / 1000
+		local cf = r.Magnitude > 0 and CFrame.fromAxisAngle(r.Unit, r.Magnitude) or CFrame.identity
+		local p = pose(frame(tonumber(i)), part)
+		p.CFrame = cf + Vector3.new(v[4] or 0, v[5] or 0, v[6] or 0) / 1000
+		p.Weight = 1; p.EasingStyle = Enum.PoseEasingStyle.Linear
+	end
+end
+assert(sum == META.sum, ("DATA was altered while pasting: checksum %%d, expected %%d"):format(sum, META.sum))
+for _, e in EVENTS do
+	local best; for i in frames do if not best or math.abs(i - e[2]) < math.abs(best - e[2]) then best = i end end
+	local f = math.abs(best - e[2]) < 0.5 and frames[best] or frame(e[2])
+	local m = Instance.new("KeyframeMarker"); m.Name = e[1]; m.Value = e[3]; f.key:AddMarker(m)
+end
+local ks = Instance.new("KeyframeSequence")
+ks.Name = META.name .. "_" .. META.rig; ks.Loop = META.loop; ks.Priority = Enum.AnimationPriority[META.priority]
+%(weapon)sfor _, f in frames do ks:AddKeyframe(f.key) end
+local store = game:GetService("ServerStorage")
+local folder = store:FindFirstChild("ProAnimations") or Instance.new("Folder"); folder.Name = "ProAnimations"; folder.Parent = store
+local old = folder:FindFirstChild(ks.Name); if old then old:Destroy() end
+ks.Parent = folder
+return ("built %%s: %%d keyframes, %%.3fs"):format(ks:GetFullName(), #ks:GetKeyframes(), META.length)
+'''
+
+
+def _priority(clip):
+    k = clip.spec.get("kind", "other"); p = clip.spec.get("priority") or {"idle": "Idle", "walk": "Movement", "run": "Movement", "jump": "Movement", "land": "Movement"}.get(k, "Action")
+    if p not in PRIORITY: raise SystemExit(f"unknown priority '{p}'. Use {', '.join(PRIORITY)}")
+    return p
+
+
+def luau(clip, data, steps):
+    total = 0; lines = []
+    for p, ks in data.items():
+        items = []
+        for i, v, w in ks:
+            nums = list(v)+(list(w) if np.any(w) else []); total += int(sum(abs(int(x)) for x in nums)); items.append(f"{i}:"+",".join(str(int(x)) for x in nums))
+        lines.append(p+"|"+";".join(items))
+    par = ", ".join(f'["{p}"]="{u}"' for p, u in parents(clip).items())
+    ev = ", ".join('{"%s", %d, "%s"}' % (e["name"].replace('"', ''), round(e["t"]/clip.length*steps), e["value"].replace('"', '')) for e in clip.events)
+    return LUA % dict(name=clip.name.replace('"', ''), rig=clip.rig.kind, len=clip.length, length=clip.length, steps=steps, loop=str(clip.loop).lower(), priority=_priority(clip), weapon=(lambda w: f"ks:SetAttribute(\"Weapon\", [==[{w}]==])\n" if w else "")(weapon_info(clip)), sum=total, parents=par, events=ev, data="\n".join(lines))
+
+
+def clip_xml(clip, data, steps, ref=None):
+    from xml.sax.saxutils import escape
+    by = {}; ref = ref if ref is not None else [0]
+    for p, ks in data.items():
+        for i, v, w in ks: by.setdefault(i, {})[p] = (v, w)
+    ev = {}
+    for e in clip.events: ev.setdefault(round(e["t"]/clip.length*steps), []).append(e)
+    for i in ev: by.setdefault(i, {})
+    def item(cls, props, kids=""):
+        ref[0] += 1; return f'<Item class="{cls}" referent="RBX{ref[0]}"><Properties>{props}</Properties>{kids}</Item>\n'
+    s = lambda n, v: f'<string name="{n}">{escape(v)}</string>'
+    children = {}
+    for p, u in parents(clip).items(): children.setdefault(u, []).append(p)
+    def pose(part, poses):
+        kids = "".join(pose(c, poses) for c in children.get(part, [])); has = part in poses
+        if not has and not kids: return ""
+        v, w = poses.get(part, (np.zeros(3), np.zeros(3))); M = m_from_q(q_exp(np.array(v)/1000)); xyz = np.array(w)/1000
+        cf = "".join(f"<{n}>{x:.6g}</{n}>" for n, x in zip(("X", "Y", "Z", "R00", "R01", "R02", "R10", "R11", "R12", "R20", "R21", "R22"), [*xyz, *M.flatten()]))
+        return item("Pose", s("Name", part)+f'<CoordinateFrame name="CFrame">{cf}</CoordinateFrame><token name="EasingDirection">0</token><token name="EasingStyle">0</token><float name="Weight">{int(has)}</float>', kids)
+    body = ""
+    for i in sorted(by):
+        marks = "".join(item("KeyframeMarker", s("Name", e["name"])+s("Value", e["value"])) for e in ev.get(i, []))
+        body += item("Keyframe", s("Name", "Keyframe")+f'<float name="Time">{i/steps*clip.length:.9g}</float>', pose(clip.rig.root, by[i])+marks)
+    return item("KeyframeSequence", s("Name", f"{clip.name}_{clip.rig.kind}")+f'<bool name="Loop">{str(clip.loop).lower()}</bool><token name="Priority">{PRIORITY[_priority(clip)]}</token>'+attributes(Weapon=weapon_info(clip)), body)
+
+
+def rbxmx(clip, data, steps, path):
+    with open(path, "w", encoding="utf-8") as f: f.write(f'<roblox version="4">\n{clip_xml(clip, data, steps)}</roblox>\n')
+    return path
+
+
+def truth(clip, times, frames):
+    """expected part CFrames relative to the root, to compare with the engine"""
+    n = len(times)-1; root = np.linalg.inv(frames[0][clip.rig.root]); idx = sorted({round(n*k/10) for k in range(10 if clip.loop else 11)} | {min(range(n+1), key=lambda i: abs(times[i]-t)) for t in clip.syncs})
+    return [dict(t=round(times[i], 5), cf={p: [round(float(x), 4) for x in (*(root @ M)[:3, 3], *(root @ M)[:3, :3].flatten())] for p, M in ((("Handle" if p == "__prop" else p), M) for p, M in frames[i].items()) if not p.startswith("__")}) for i in idx]
+
+
+def place(xmls, path, showcase_lua, truths=None):
+    """a ready place file: the clips in ReplicatedStorage.ProAnimations plus a script that plays them on R6 and R15 dummies"""
+    cf = lambda y: f'<CoordinateFrame name="CFrame"><X>0</X><Y>{y}</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>'
+    name = lambda n: f'<string name="Name">{n}</string>'
+    expected = f'<Item class="StringValue" referent="TR"><Properties>{name("ProAnimationsExpected")}<string name="Value">{json.dumps(truths, separators=(",", ":"))}</string></Properties></Item>' if truths else ""
+    module = ""
+    for i, m in enumerate(("RigReader", "Weapon", "Combo", "Juice")):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", m+".luau"), encoding="utf-8") as f: module += f'<Item class="ModuleScript" referent="MS{i}"><Properties>{name(m)}<ProtectedString name="Source"><![CDATA[{f.read()}]]></ProtectedString></Properties></Item>'
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(f'''<roblox version="4">
+<Item class="Workspace" referent="WS"><Properties>{name("Workspace")}</Properties><Item class="Part" referent="BP"><Properties>{name("Baseplate")}<bool name="Anchored">true</bool><bool name="Locked">true</bool><Vector3 name="size"><X>512</X><Y>4</Y><Z>512</Z></Vector3>{cf(-2)}<Color3uint8 name="Color3uint8">4283256410</Color3uint8></Properties></Item></Item>
+<Item class="ReplicatedStorage" referent="RS"><Properties>{name("ReplicatedStorage")}</Properties><Item class="Folder" referent="PA"><Properties>{name("ProAnimations")}</Properties>
+{"".join(xmls)}</Item>{expected}{module}</Item>
+<Item class="ServerScriptService" referent="SSS"><Properties>{name("ServerScriptService")}</Properties><Item class="Script" referent="SC"><Properties>{name("AnimationShowcase")}<ProtectedString name="Source"><![CDATA[{showcase_lua}]]></ProtectedString></Properties></Item></Item>
+</roblox>
+''')
+    return path
+
+
+def camera(spec):
+    """the camera keys of a move as a small module for Juice.camera: positions in studs from the character's feet, -Z = in front of it"""
+    v = lambda p: "Vector3.new(%g, %g, %g)" % (p[0], p[1], -p[2])
+    rows = "".join(f'\t{{ t = {(k["f"]/60 if "f" in k else k["t"])/float(spec.get("speed", 1)):.3f}, from = {v(k["from"])}, at = {v(k.get("at", [0, 3, 0]))}, fov = {k.get("fov", 60):g}{", cut = true" if k.get("cut") else ""} }},\n' for k in spec["camera"])
+    return f"-- camera of {spec['name']}: Juice.camera(track, character, require(this module))\nreturn {{\n{rows}}}\n"

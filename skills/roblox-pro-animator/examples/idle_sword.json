@@ -1,0 +1,14 @@
+{
+  "name": "idle_sword",
+  "kind": "idle",
+  "prop": {"length": 3.6},
+  "loop": true,
+  "priority": "Idle",
+  "note": "sword guard, slow breathing",
+  "lag": {"head": 4, "armR": 7, "armL": 9},
+  "keys": [
+    {"f": 0, "label": "rest", "pose": "sword_guard"},
+    {"f": 45, "label": "inhale", "body": {"up": -0.22, "lean": 6, "turn": -32}, "armR": {"swing": 51, "raise": 16, "twist": 0, "elbow": 43}, "armL": {"swing": 40, "raise": 25, "twist": 20, "elbow": 73}},
+    {"f": 110, "label": "seam"}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "jump",
+  "kind": "jump",
+  "priority": "Action",
+  "note": "take-off into a one-knee tuck, ends in the air pose",
+  "lag": {"head": 1, "armL": 2},
+  "keys": [
+    {"f": 0, "label": "stand", "pose": "stand"},
+    {"f": 5, "label": "crouch", "ease": "out", "body": {"up": -0.6, "fwd": -0.1, "lean": 24}, "head": {"lean": -4}, "armR": {"swing": -48, "raise": 14, "twist": 0, "elbow": 20}, "armL": {"swing": -42, "raise": 18, "twist": 0, "elbow": 24}},
+    {"f": 11, "label": "takeoff", "ease": "snap", "body": {"up": 0.12, "fwd": 0.1, "lean": -6}, "head": {"lean": -12}, "armR": {"swing": 150, "raise": 16, "twist": 0, "elbow": 14, "ease": "inout"}, "armL": {"swing": 132, "raise": 24, "twist": 0, "elbow": 22, "ease": "inout"}, "legR": {"swing": -10, "raise": 4, "twist": 0, "knee": 6}, "legL": {"swing": -4, "raise": 4, "twist": 0, "knee": 8}},
+    {"f": 20, "label": "tuck", "ease": "out", "body": {"up": 0.1, "lean": 6}, "head": {"lean": 0}, "armR": {"swing": 96, "raise": 42, "twist": 0, "elbow": 34}, "armL": {"swing": 70, "raise": 52, "twist": 0, "elbow": 40}, "legR": {"swing": 58, "raise": 6, "twist": 0, "knee": 86}, "legL": {"swing": 8, "raise": 5, "twist": 0, "knee": 48}},
+    {"f": 34, "label": "hang", "ease": "drift", "body": {"up": 0.08, "lean": 9}, "armR": {"swing": 80, "raise": 56, "twist": 0, "elbow": 26}, "armL": {"swing": 56, "raise": 64, "twist": 0, "elbow": 30}, "legR": {"swing": 44, "raise": 7, "twist": 0, "knee": 64}, "legL": {"swing": -4, "raise": 6, "twist": 0, "knee": 40}}
+  ]
+}

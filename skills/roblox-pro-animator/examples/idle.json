@@ -1,0 +1,14 @@
+{
+  "name": "idle",
+  "kind": "idle",
+  "loop": true,
+  "priority": "Idle",
+  "note": "calm breathing, weight shifts once",
+  "lag": {"head": 5, "armR": 8, "armL": 11},
+  "keys": [
+    {"f": 0, "label": "rest", "pose": "stand", "body": {"up": -0.05, "lean": 1, "turn": -6}, "armR": {"swing": 4, "raise": 7, "twist": 0, "elbow": 12}, "armL": {"swing": -3, "raise": 8, "twist": 0, "elbow": 14}, "legR": {"foot": [0.6, 0, -0.2], "yaw": 14}, "legL": {"foot": [-0.55, 0, 0.2], "yaw": 8}},
+    {"f": 48, "label": "inhale", "body": {"up": 0, "lean": -1.5, "turn": -4, "tilt": 0.8}, "head": {"lean": -2, "turn": 3}, "armR": {"swing": 6, "raise": 10, "twist": 0, "elbow": 15}, "armL": {"swing": -1, "raise": 11, "twist": 0, "elbow": 17}},
+    {"f": 92, "label": "shift", "body": {"right": 0.05, "up": -0.04, "lean": 0.5, "turn": -7, "tilt": -0.8}, "head": {"lean": 1, "turn": -4}},
+    {"f": 150, "label": "seam"}
+  ]
+}

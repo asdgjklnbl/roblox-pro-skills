@@ -1,0 +1,20 @@
+{
+  "name": "dash",
+  "kind": "dash",
+  "priority": "Action",
+  "note": "forward dash, whole body becomes an arrow, then brakes",
+  "lag": {
+    "head": 1,
+    "armL": 2,
+    "armR": 1
+  },
+  "speed": 1.0,
+  "keys": [
+    {"f": 0, "label": "guard", "body": {"right": 0, "up": -0.28, "fwd": 0.05, "lean": 10, "turn": -28, "tilt": 0}, "head": {"lean": 6, "turn": 0, "tilt": 0}, "armR": {"hand": [0.65, 0.65, 0.95]}, "armL": {"hand": [-0.55, 0.75, 1.35]}, "legR": {"foot": [0.75, 0, -0.75], "yaw": 38}, "legL": {"foot": [-0.55, 0, 0.8], "yaw": 4}},
+    {"f": 4, "label": "push", "body": {"right": 0, "up": -0.55, "fwd": -0.15, "lean": 28, "turn": -16, "tilt": 0, "ease": "out"}, "R6": {"body": {"right": 0, "up": -0.55, "fwd": -0.15, "lean": 33.6, "turn": -16, "tilt": 0.0, "ease": "out"}}, "armR": {"swing": 30, "raise": 16, "twist": 0, "elbow": 60, "ease": "out"}, "armL": {"swing": 40, "raise": 12, "twist": 0, "elbow": 60, "ease": "out"}, "legR": {"foot": [0.6, 0, -0.9], "yaw": 38, "pitch": 24, "slide": true, "ease": "out"}, "legL": {"foot": [-0.5, 0, 0.6], "yaw": 4, "slide": true, "ease": "out"}},
+    {"f": 10, "label": "fly", "body": {"right": 0, "up": -0.72, "fwd": 0.5, "lean": 52, "turn": 12, "tilt": -4, "ease": "in"}, "R6": {"body": {"right": 0, "up": -0.72, "fwd": 0.5, "lean": 56.0, "turn": 12, "tilt": -4.0, "ease": "in"}}, "head": {"lean": 14, "turn": 0, "tilt": 0, "ease": "in"}, "armR": {"swing": -60, "raise": 22, "twist": 0, "elbow": 16, "ease": "in"}, "armL": {"swing": -52, "raise": 30, "twist": 0, "elbow": 22, "ease": "in"}, "legR": {"foot": [0.45, 0.3, -1.5], "yaw": 38, "pitch": 62, "slide": true, "ease": "in"}, "legL": {"foot": [-0.45, 0.12, 1.25], "yaw": 4, "pitch": -8, "slide": true, "ease": "in"}},
+    {"f": 18, "label": "glide", "body": {"right": 0, "up": -0.56, "fwd": 0.6, "lean": 50, "turn": 16, "tilt": -4, "ease": "drift"}, "R6": {"body": {"right": 0, "up": -0.56, "fwd": 0.6, "lean": 56.0, "turn": 16, "tilt": -4.0, "ease": "drift"}}, "armR": {"swing": -60, "raise": 26, "twist": 0, "elbow": 20, "ease": "drift"}},
+    {"f": 24, "label": "brake", "body": {"right": 0, "up": -0.62, "fwd": 0, "lean": 2, "turn": -20, "tilt": -4, "ease": "inout"}, "head": {"lean": 2, "turn": 0, "tilt": 0, "ease": "inout"}, "armR": {"hand": [0.8, 0.5, 0.9], "ease": "inout"}, "armL": {"hand": [-0.7, 0.6, 1.2], "ease": "inout"}, "legR": {"foot": [0.75, 0, -0.75], "yaw": 38, "slide": true, "ease": "inout"}, "legL": {"foot": [-0.6, 0, 1.1], "yaw": 4, "pitch": -10, "slide": true, "ease": "inout"}},
+    {"f": 35, "label": "guard", "body": {"right": 0, "up": -0.28, "fwd": 0.05, "lean": 10, "turn": -28, "tilt": 0, "ease": "inout"}, "head": {"lean": 6, "turn": 0, "tilt": 0, "ease": "inout"}, "armR": {"hand": [0.65, 0.65, 0.95], "ease": "inout"}, "armL": {"hand": [-0.55, 0.75, 1.35], "ease": "inout"}, "legR": {"foot": [0.75, 0, -0.75], "yaw": 38, "ease": "inout"}, "legL": {"foot": [-0.55, 0, 0.8], "yaw": 4, "ease": "inout"}}
+  ]
+}

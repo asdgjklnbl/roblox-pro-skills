@@ -1,0 +1,30 @@
+{
+  "name": "slash_heavy",
+  "kind": "heavy",
+  "prop": {
+    "length": 3.6
+  },
+  "priority": "Action2",
+  "note": "overhead splitting cut, both hands",
+  "lag": {
+    "head": 3,
+    "armL": 1
+  },
+  "events": [
+    {
+      "f": 28,
+      "name": "Hit"
+    }
+  ],
+  "strike": "prop",
+  "speed": 1.0,
+  "keys": [
+    {"f": 0, "label": "ready", "body": {"right": 0, "up": -0.3, "fwd": 0, "lean": 9, "turn": -30, "tilt": 0}, "head": {"lean": 4, "turn": 0, "tilt": 0}, "armR": {"swing": 48, "raise": 14, "twist": 0, "elbow": 40}, "armL": {"swing": 38, "raise": 22, "twist": 20, "elbow": 70}, "legR": {"foot": [0.8, 0, -0.8], "yaw": 40}, "legL": {"foot": [-0.6, 0, 0.85], "yaw": 4}, "prop": {"extend": 10}},
+    {"f": 14, "label": "raise", "body": {"right": 0.05, "up": -0.05, "fwd": -0.3, "lean": -16, "turn": -36, "tilt": 6, "ease": "out"}, "R6": {"body": {"right": 0.05, "up": -0.05, "fwd": -0.3, "lean": -17.6, "turn": -36, "tilt": 6.0, "ease": "out"}}, "head": {"lean": 2, "turn": 0, "tilt": 0, "ease": "out"}, "armR": {"swing": 192, "raise": 14, "twist": 0, "elbow": 46, "ease": "out"}, "armL": {"swing": 176, "raise": -6, "twist": 0, "elbow": 58, "ease": "out"}, "legL": {"foot": [-0.6, 0.3, 0.9], "yaw": 4, "pitch": -12, "ease": "out"}, "prop": {"extend": -10, "ease": "out"}},
+    {"f": 22, "label": "hang", "body": {"right": 0.05, "up": 0.02, "fwd": -0.3, "lean": -21, "turn": -27.29, "tilt": 6, "ease": "drift"}, "R6": {"body": {"right": 0.05, "up": 0.02, "fwd": -0.3, "lean": -25.11736111111111, "turn": -27.29, "tilt": 6.0, "ease": "drift"}}},
+    {"f": 28, "label": "contact", "body": {"right": 0, "up": -0.75, "fwd": 0.7, "lean": 34, "turn": 14, "tilt": -4, "ease": "snap"}, "R6": {"body": {"right": 0, "up": -0.75, "fwd": 0.7, "lean": 40.8, "turn": 14, "tilt": -4.0, "ease": "snap"}}, "head": {"lean": -8, "turn": 0, "tilt": 0, "ease": "snap"}, "armR": {"swing": 60, "raise": -4, "twist": 0, "elbow": 4, "ease": "snap"}, "armL": {"swing": 52, "raise": -24, "twist": 0, "elbow": 18, "ease": "snap"}, "legR": {"foot": [0.8, 0, -0.8], "yaw": 30, "pitch": 26, "ease": "snap"}, "legL": {"foot": [-0.6, 0, 1.5], "yaw": 4, "ease": "snap"}, "prop": {"extend": 20, "ease": "snap"}},
+    {"f": 34, "label": "settle", "body": {"right": 0, "up": -0.92, "fwd": 0.7, "lean": 42, "turn": 20, "tilt": -4, "ease": "out"}, "R6": {"body": {"right": 0, "up": -0.92, "fwd": 0.7, "lean": 50.4, "turn": 20, "tilt": -4.0, "ease": "out"}, "armR": {"swing": 42, "raise": -8, "twist": 0, "elbow": 6, "ease": "out"}}, "armR": {"swing": 34, "raise": -8, "twist": 0, "elbow": 6, "ease": "out"}, "prop": {"extend": -14, "ease": "out"}},
+    {"f": 46, "label": "hold", "body": {"right": 0, "up": -0.86, "fwd": 0.7, "lean": 38, "turn": 20, "tilt": -4, "ease": "drift"}, "R6": {"body": {"right": 0, "up": -0.86, "fwd": 0.7, "lean": 45.6, "turn": 20, "tilt": -4.0, "ease": "drift"}}, "prop": {"extend": -12, "ease": "drift"}},
+    {"f": 68, "label": "ready", "body": {"right": 0, "up": -0.3, "fwd": 0, "lean": 9, "turn": -30, "tilt": 0, "ease": "inout"}, "head": {"lean": 4, "turn": 0, "tilt": 0, "ease": "inout"}, "armR": {"swing": 48, "raise": 14, "twist": 0, "elbow": 40, "ease": "inout"}, "armL": {"swing": 38, "raise": 22, "twist": 20, "elbow": 70, "ease": "inout"}, "legR": {"foot": [0.8, 0, -0.8], "yaw": 40, "ease": "inout"}, "legL": {"foot": [-0.6, 0, 0.85], "yaw": 4, "ease": "inout"}, "prop": {"extend": 10, "ease": "inout"}}
+  ]
+}

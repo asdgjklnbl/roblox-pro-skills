@@ -1,0 +1,23 @@
+{
+  "name": "walk_proud",
+  "kind": "walk",
+  "loop": true,
+  "priority": "Movement",
+  "note": "confident strut: chest up and back, chin high, wide shoulders that roll against the hips, slow heavy steps",
+  "lag": {
+    "head": 3,
+    "armR": 3,
+    "armL": 3
+  },
+  "keys": [
+    {"f": 0, "label": "contact", "body": {"right": 0.05, "up": -0.06, "lean": -7, "turn": -16, "tilt": 5}, "head": {"lean": -5, "tilt": -5}, "armR": {"swing": -34, "raise": 20, "twist": -14, "elbow": 14}, "armL": {"swing": 30, "raise": 18, "twist": -6, "elbow": 38}, "legR": {"foot": [0.5, 0.02, 1.0], "yaw": 16, "pitch": -20, "slide": true, "ease": "linear"}, "legL": {"foot": [-0.52, 0.1, -1.0], "yaw": 16, "pitch": 38, "slide": true}},
+    {"f": 7, "label": "down", "body": {"right": 0.14, "up": -0.17, "lean": -4, "turn": -12, "tilt": 9}, "legR": {"foot": [0.5, 0, 0.5], "yaw": 16, "pitch": 0, "slide": true, "ease": "linear"}, "legL": {"foot": [-0.5, 0.36, -0.95], "yaw": 16, "pitch": 56, "slide": true}},
+    {"f": 14, "label": "passing", "body": {"right": 0.16, "up": -0.02, "lean": -8, "turn": 0, "tilt": 6}, "armR": {"swing": 0, "raise": 24, "twist": -12, "elbow": 22}, "armL": {"swing": 2, "raise": 24, "twist": -12, "elbow": 20}, "legR": {"foot": [0.48, 0, 0.0], "yaw": 16, "pitch": 2, "slide": true, "ease": "linear"}, "legL": {"foot": [-0.5, 0.46, -0.1], "yaw": 16, "pitch": 28, "slide": true}},
+    {"f": 21, "label": "up", "body": {"right": 0.06, "up": 0.1, "lean": -10, "turn": 11, "tilt": 0}, "legR": {"foot": [0.5, 0.02, -0.5], "yaw": 16, "pitch": 14, "slide": true, "ease": "linear"}, "legL": {"foot": [-0.5, 0.28, 0.86], "yaw": 16, "pitch": 0, "slide": true}},
+    {"f": 28, "label": "contact L", "body": {"right": -0.05, "up": -0.06, "lean": -7, "turn": 16, "tilt": -5}, "head": {"lean": -5, "tilt": 5}, "armL": {"swing": -34, "raise": 20, "twist": -14, "elbow": 14}, "armR": {"swing": 30, "raise": 18, "twist": -6, "elbow": 38}, "legL": {"foot": [-0.5, 0.02, 1.0], "yaw": 16, "pitch": -20, "slide": true, "ease": "linear"}, "legR": {"foot": [0.52, 0.1, -1.0], "yaw": 16, "pitch": 38, "slide": true}},
+    {"f": 35, "label": "down L", "body": {"right": -0.14, "up": -0.17, "lean": -4, "turn": 12, "tilt": -9}, "legL": {"foot": [-0.5, 0, 0.5], "yaw": 16, "pitch": 0, "slide": true, "ease": "linear"}, "legR": {"foot": [0.5, 0.36, -0.95], "yaw": 16, "pitch": 56, "slide": true}},
+    {"f": 42, "label": "passing L", "body": {"right": -0.16, "up": -0.02, "lean": -8, "turn": 0, "tilt": -6}, "armL": {"swing": 0, "raise": 24, "twist": -12, "elbow": 22}, "armR": {"swing": 2, "raise": 24, "twist": -12, "elbow": 20}, "legL": {"foot": [-0.48, 0, 0.0], "yaw": 16, "pitch": 2, "slide": true, "ease": "linear"}, "legR": {"foot": [0.5, 0.46, -0.1], "yaw": 16, "pitch": 28, "slide": true}},
+    {"f": 49, "label": "up L", "body": {"right": -0.06, "up": 0.1, "lean": -10, "turn": -11, "tilt": 0}, "legL": {"foot": [-0.5, 0.02, -0.5], "yaw": 16, "pitch": 14, "slide": true, "ease": "linear"}, "legR": {"foot": [0.5, 0.28, 0.86], "yaw": 16, "pitch": 0, "slide": true}},
+    {"f": 56, "label": "seam"}
+  ]
+}

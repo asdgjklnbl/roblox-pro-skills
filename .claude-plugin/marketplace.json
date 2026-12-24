@@ -1,0 +1,22 @@
+{
+  "name": "roblox-pro-skills",
+  "owner": {
+    "name": "asdgjklnbl"
+  },
+  "metadata": {
+    "description": "Two AI skills that make professional Roblox animations, 3D monsters, effects, places and game UI. No Blender, no uploads. For Claude, Gemini and other AI agents.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "roblox-pro-skills",
+      "description": "Two AI skills that make professional Roblox animations, 3D monsters, effects, places and game UI. No Blender, no uploads. For Claude, Gemini and other AI agents.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/roblox-pro-animator",
+        "./skills/roblox-pro-modeler"
+      ]
+    }
+  ]
+}

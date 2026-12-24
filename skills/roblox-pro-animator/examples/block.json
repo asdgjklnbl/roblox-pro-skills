@@ -1,0 +1,13 @@
+{
+  "name": "block",
+  "kind": "block",
+  "priority": "Action",
+  "note": "both forearms up; stop on the last frame to hold it",
+  "lag": {"head": 1, "armL": 1},
+  "keys": [
+    {"f": 0, "label": "guard", "pose": "guard"},
+    {"f": 5, "label": "up", "ease": "out", "body": {"up": -0.5, "fwd": -0.1, "lean": 16, "turn": -12}, "head": {"lean": 20}, "armR": {"hand": [0.38, 1.2, 1.0]}, "armL": {"hand": [-0.36, 1.28, 1.12]}},
+    {"f": 30, "label": "brace", "ease": "drift", "body": {"up": -0.55, "lean": 18, "turn": -14}},
+    {"f": 60, "label": "hold", "ease": "inout", "body": {"up": -0.5, "lean": 16, "turn": -12}}
+  ]
+}

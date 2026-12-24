@@ -1,0 +1,24 @@
+{
+  "name": "m1_right",
+  "kind": "m1",
+  "priority": "Action",
+  "note": "straight right, first hit of a combo",
+  "lag": {
+    "head": 1,
+    "armL": 3
+  },
+  "events": [
+    {
+      "f": 14,
+      "name": "Hit"
+    }
+  ],
+  "strike": "handR",
+  "keys": [
+    {"f": 0, "label": "guard", "body": {"right": 0, "up": -0.28, "fwd": 0.05, "lean": 10, "turn": -28, "tilt": 0}, "head": {"lean": 6, "turn": 0, "tilt": 0}, "armR": {"hand": [0.65, 0.65, 0.95]}, "armL": {"hand": [-0.55, 0.75, 1.35]}, "legR": {"foot": [0.75, 0, -0.75], "yaw": 38}, "legL": {"foot": [-0.55, 0, 0.8], "yaw": 4}},
+    {"f": 7, "label": "windup", "body": {"right": 0.1, "up": -0.42, "fwd": -0.25, "lean": 2, "turn": -53.29, "tilt": 8, "ease": "out"}, "armR": {"hand": [1.35, 0.15, -0.15], "elbow_out": 0.7, "ease": "out"}, "armL": {"hand": [-0.6, 0.85, 1.45], "ease": "out"}, "legR": {"foot": [0.75, 0, -0.75], "yaw": 48, "ease": "out"}, "R6": {"armR": {"hand": [1.45, -0.1, 0.7], "elbow_out": 0.2, "ease": "out"}}},
+    {"f": 14, "label": "contact", "body": {"right": -0.1, "up": -0.34, "fwd": 0.6, "lean": 22, "turn": 58, "tilt": -2.16, "ease": "snap"}, "head": {"lean": 12, "turn": 0, "tilt": 0, "ease": "snap"}, "armR": {"aim": [0, 4.1, 7], "ease": "snap"}, "armL": {"hand": [-1.1, 0.5, 0.1], "ease": "snap"}, "legR": {"foot": [0.7, 0, -0.3], "yaw": 10, "pitch": 38, "slide": true, "ease": "snap"}},
+    {"f": 19, "label": "follow", "body": {"right": -0.1, "up": -0.34, "fwd": 0.7, "lean": 26, "turn": 68, "tilt": -8, "ease": "out"}, "armR": {"aim": [-1.2, 3.9, 7], "ease": "out"}, "armL": {"hand": [-1.15, 0.35, -0.04], "ease": "out"}},
+    {"f": 38, "label": "guard", "body": {"right": 0, "up": -0.28, "fwd": 0.05, "lean": 10, "turn": -28, "tilt": 0, "ease": "inout"}, "head": {"lean": 6, "turn": 0, "tilt": 0, "ease": "inout"}, "armR": {"hand": [0.65, 0.65, 0.95], "ease": "inout"}, "armL": {"hand": [-0.55, 0.75, 1.35], "ease": "inout"}, "legR": {"foot": [0.75, 0, -0.75], "yaw": 38, "ease": "inout"}, "legL": {"foot": [-0.55, 0, 0.8], "yaw": 4, "ease": "inout"}}
+  ]
+}

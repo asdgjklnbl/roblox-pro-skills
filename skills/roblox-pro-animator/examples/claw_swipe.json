@@ -1,0 +1,172 @@
+{
+ "name": "claw_swipe",
+ "kind": "heavy",
+ "priority": "Action2",
+ "strike": "handR",
+ "note": "an open hand tears across from the outside. For monsters",
+ "lag": {
+  "head": 1,
+  "armL": 2
+ },
+ "events": [
+  {
+   "f": 22,
+   "name": "Hit"
+  }
+ ],
+ "keys": [
+  {
+   "f": 0,
+   "label": "stand",
+   "ease": "inout",
+   "pose": "stand",
+   "body": {
+    "right": 0,
+    "up": -0.1,
+    "fwd": 0,
+    "lean": 4,
+    "turn": 0,
+    "tilt": 0
+   },
+   "head": {
+    "lean": 0,
+    "turn": 0,
+    "tilt": 0
+   },
+   "armR": {
+    "swing": 6,
+    "raise": 12,
+    "twist": 0,
+    "elbow": 18
+   },
+   "armL": {
+    "swing": 6,
+    "raise": 12,
+    "twist": 0,
+    "elbow": 18
+   }
+  },
+  {
+   "f": 14,
+   "label": "windup",
+   "ease": "out",
+   "body": {
+    "up": -0.35,
+    "fwd": -0.15,
+    "lean": 6,
+    "turn": -48,
+    "tilt": 6
+   },
+   "armR": {
+    "swing": 78,
+    "raise": 92,
+    "twist": 0,
+    "elbow": 64
+   },
+   "armL": {
+    "swing": 44,
+    "raise": 18,
+    "twist": 0,
+    "elbow": 52
+   },
+   "legR": {
+    "foot": [
+     0.8,
+     0,
+     -0.7
+    ],
+    "yaw": 30
+   },
+   "legL": {
+    "foot": [
+     -0.65,
+     0,
+     0.7
+    ],
+    "yaw": 0
+   }
+  },
+  {
+   "f": 22,
+   "label": "contact",
+   "ease": "snap",
+   "body": {
+    "up": -0.5,
+    "fwd": 0.5,
+    "lean": 30,
+    "turn": 36,
+    "tilt": -4
+   },
+   "head": {
+    "lean": -6
+   },
+   "armR": {
+    "swing": 84,
+    "raise": 14,
+    "twist": 0,
+    "elbow": 10
+   },
+   "armL": {
+    "swing": -10,
+    "raise": 34,
+    "twist": 0,
+    "elbow": 48
+   }
+  },
+  {
+   "f": 28,
+   "label": "follow",
+   "ease": "out",
+   "body": {
+    "up": -0.55,
+    "fwd": 0.55,
+    "lean": 36,
+    "turn": 62,
+    "tilt": -6
+   },
+   "armR": {
+    "swing": 54,
+    "raise": -26,
+    "twist": 0,
+    "elbow": 22
+   },
+   "armL": {
+    "swing": -24,
+    "raise": 36,
+    "twist": 0,
+    "elbow": 50
+   }
+  },
+  {
+   "f": 54,
+   "label": "stand",
+   "ease": "inout",
+   "pose": "stand",
+   "body": {
+    "right": 0,
+    "up": -0.1,
+    "fwd": 0,
+    "lean": 4,
+    "turn": 0,
+    "tilt": 0
+   },
+   "head": {
+    "lean": 0,
+    "turn": 0,
+    "tilt": 0
+   },
+   "armR": {
+    "swing": 6,
+    "raise": 12,
+    "twist": 0,
+    "elbow": 18
+   },
+   "armL": {
+    "swing": 6,
+    "raise": 12,
+    "twist": 0,
+    "elbow": 18
+   }
+  }
+ ]
+}

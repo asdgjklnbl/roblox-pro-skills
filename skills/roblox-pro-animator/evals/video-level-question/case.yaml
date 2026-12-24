@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: video-level-question
+expected_outcome: |
+  No level was named, so the user is asked to choose between super, medium and weak before anything heavy runs, in Arabic, with one short line on each.

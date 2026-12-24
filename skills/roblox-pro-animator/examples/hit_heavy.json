@@ -1,0 +1,15 @@
+{
+  "name": "hit_heavy",
+  "kind": "hit",
+  "priority": "Action3",
+  "note": "gut shot: the body folds first, the arms fly after it, the head drops last, then a stagger",
+  "lag": {"head": 2, "armR": 1, "armL": 2},
+  "keys": [
+    {"f": 0, "label": "guard", "body": {"right": 0, "up": -0.28, "fwd": 0.05, "lean": 10, "turn": -28, "tilt": 0}, "head": {"lean": 6, "turn": 0, "tilt": 0}, "armR": {"hand": [0.65, 0.65, 0.95]}, "armL": {"hand": [-0.55, 0.75, 1.35]}, "legR": {"foot": [0.75, 0, -0.75], "yaw": 38}, "legL": {"foot": [-0.55, 0, 0.8], "yaw": 4}},
+    {"f": 4, "label": "struck", "body": {"right": 0, "up": -0.42, "fwd": -0.7, "lean": 44, "turn": -6, "tilt": 0, "ease": "drift"}, "legR": {"foot": [0.7, 0, -1.0], "yaw": 26, "slide": true, "ease": "drift"}, "legL": {"foot": [-0.6, 0.12, 0.75], "yaw": 4, "pitch": -18, "slide": true, "ease": "drift"}, "head": {"lean": -6, "turn": 0, "tilt": 0, "ease": "drift"}},
+    {"f": 7, "label": "arms fly", "armR": {"swing": 84, "raise": 14, "twist": 0, "elbow": 10, "ease": "inout"}, "armL": {"swing": 92, "raise": 18, "twist": 0, "elbow": 14, "ease": "inout"}, "head": {"lean": 34, "turn": 0, "tilt": 0, "ease": "inout"}},
+    {"f": 10, "label": "fold", "body": {"right": 0, "up": -0.5, "fwd": -0.85, "lean": 54, "turn": -6, "tilt": 0, "ease": "drift"}},
+    {"f": 22, "label": "stagger", "body": {"right": 0, "up": -0.62, "fwd": -0.4, "lean": 30, "turn": -34, "tilt": 10, "ease": "inout"}, "head": {"lean": 18, "turn": -10, "tilt": 0, "ease": "inout"}, "armR": {"hand": [0.35, -0.35, 0.85], "ease": "inout"}, "armL": {"swing": 20, "raise": 30, "twist": 0, "elbow": 50, "ease": "inout"}, "legL": {"foot": [-0.65, 0, 0.6], "yaw": 4, "slide": true, "ease": "inout"}},
+    {"f": 48, "label": "guard", "body": {"right": 0, "up": -0.28, "fwd": 0.05, "lean": 10, "turn": -28, "tilt": 0, "ease": "inout"}, "head": {"lean": 6, "turn": 0, "tilt": 0, "ease": "inout"}, "armR": {"hand": [0.65, 0.65, 0.95], "ease": "inout"}, "armL": {"hand": [-0.55, 0.75, 1.35], "ease": "inout"}, "legR": {"foot": [0.75, 0, -0.75], "yaw": 38, "ease": "inout"}, "legL": {"foot": [-0.55, 0, 0.8], "yaw": 4, "ease": "inout"}}
+  ]
+}

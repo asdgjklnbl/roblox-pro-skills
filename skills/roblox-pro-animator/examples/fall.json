@@ -1,0 +1,13 @@
+{
+  "name": "fall",
+  "kind": "other",
+  "loop": true,
+  "priority": "Movement",
+  "note": "falling, arms wheel for balance",
+  "lag": {"head": 2, "armL": 3},
+  "keys": [
+    {"f": 0, "label": "a", "body": {"up": 0.05, "lean": 10}, "head": {"lean": 16}, "armR": {"swing": 62, "raise": 66, "twist": 0, "elbow": 26}, "armL": {"swing": 44, "raise": 74, "twist": 0, "elbow": 32}, "legR": {"swing": 34, "raise": 8, "twist": 0, "knee": 52}, "legL": {"swing": -10, "raise": 8, "twist": 0, "knee": 34}},
+    {"f": 14, "label": "b", "body": {"up": 0.08, "lean": 13, "tilt": 3}, "armR": {"swing": 76, "raise": 78, "twist": 0, "elbow": 20}, "armL": {"swing": 30, "raise": 62, "twist": 0, "elbow": 38}, "legR": {"swing": 28, "raise": 9, "twist": 0, "knee": 46}, "legL": {"swing": -2, "raise": 9, "twist": 0, "knee": 42}},
+    {"f": 28, "label": "seam"}
+  ]
+}
